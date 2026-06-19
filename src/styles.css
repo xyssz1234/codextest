@@ -254,7 +254,9 @@ kbd {
 }
 
 .tab {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 72px;
+  max-width: 160px;
   height: 32px;
   gap: 6px;
   border-color: #dce5f2;
@@ -262,6 +264,13 @@ kbd {
   background: #fff;
   color: #5c6b82;
   padding: 0 16px;
+  overflow: hidden;
+}
+
+.tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tab.active {
@@ -588,7 +597,86 @@ footer strong {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  .nav-item span,
+  .nav-child span {
+    font-size: 13px;
+  }
+
+  .nav-item {
+    padding: 0 12px;
+  }
+
+  .nav-child {
+    padding-left: 32px;
+  }
+
+  .tab {
+    max-width: 120px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    width: 56px;
+  }
+
+  .brand {
+    height: 48px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+    min-height: 42px;
+  }
+
+  .nav-item span,
+  .nav-caret {
+    display: none;
+  }
+
+  .nav-child,
+  .nav-children {
+    display: none;
+  }
+
+  .collapse-btn {
+    display: none;
+  }
+
+  .tab {
+    max-width: 100px;
+    min-width: 56px;
+    font-size: 13px;
+    padding: 0 8px;
+  }
+
+  .content {
+    padding: 16px 10px;
+  }
+}
+
+@media (max-width: 500px) {
   .admin-shell {
     display: block;
   }
@@ -603,10 +691,30 @@ footer strong {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: 300px;
+    padding: 8px 4px;
+  }
+
+  .nav-item {
+    justify-content: flex-start;
+    padding: 0 12px;
+    min-height: 42px;
+  }
+
+  .nav-item span {
+    display: inline;
+  }
+
+  .nav-caret {
+    display: inline;
   }
 
   .nav-children {
+    display: block;
     grid-column: 1 / -1;
+  }
+
+  .nav-child {
+    display: flex;
   }
 
   .topbar {
